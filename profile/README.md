@@ -30,14 +30,14 @@ Aqui você encontra:
 
 | Repositório | O que é |
 | --- | --- |
-| [**jacobinatech**](https://github.com/ORG_LOGIN/jacobinatech) | Site [jacobina.tech](https://jacobina.tech): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
+| [**web-portal-jacobinatech**](https://github.com/JacobinaTech/web-portal-jacobinatech) | Site [jacobina.tech](https://jacobina.tech): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
 
 > Novos projetos dos estudantes entram aqui conforme forem publicados.
 
 ## Como participar
 
 **🎓 Estudante da AGES Jacobina**
-1. Leia o [guia de contribuição](https://github.com/ORG_LOGIN/jacobinatech/blob/main/CONTRIBUTING.md).
+1. Leia o [guia de contribuição](https://github.com/JacobinaTech/web-portal-jacobinatech/blob/main/CONTRIBUTING.md).
 2. Faça um fork, crie seu arquivo em `content/projetos/` a partir do modelo e abra um Pull Request.
 3. O CI valida, um professor revisa e seu projeto ganha uma página própria — pronta para o currículo e o LinkedIn.
 
