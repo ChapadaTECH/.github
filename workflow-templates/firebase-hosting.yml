@@ -1,0 +1,101 @@
+name: Deploy (Firebase Hosting)
+
+# Template Jacobina.Tech — preview por PR + produção na main.
+#
+# 1. Ajuste as variáveis em `env:` abaixo.
+# 2. Tenha um firebase.json na main com "hosting.public" apontando para OUTPUT_DIR.
+# 3. Rode scripts/setup-repo.sh <repo> --deploy (cria os environments) e adicione o secret
+#    FIREBASE_SERVICE_ACCOUNT nos environments "preview" e "production".
+#
+# Segurança: o build roda o código da branch SEM secrets; os jobs de deploy só publicam o artefato,
+# usando firebase.json/.firebaserc da main (firebase.json aceita hooks de predeploy).
+on:
+  pull_request:
+  push:
+    branches: [$default-branch]
+  workflow_dispatch:
+
+env:
+  FIREBASE_PROJECT_ID: seu-projeto-firebase   # ex.: app-agenda-saude
+  APP_DIR: .                                  # pasta do app (ex.: frontend)
+  BUILD_CMD: npm ci && npm run build          # ex.: flutter pub get && flutter build web
+  OUTPUT_DIR: dist                            # relativo a APP_DIR (ex.: build/web, out, dist)
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Forks não recebem secrets: sem deploy (o CI do projeto ainda valida o build).
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Ajuste o setup da sua stack (remova os que não usar):
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      # - uses: subosito/flutter-action@v2
+      #   with: { channel: stable, cache: true }
+      - name: Build
+        working-directory: ${{ env.APP_DIR }}
+        run: ${{ env.BUILD_CMD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: ${{ env.APP_DIR }}/${{ env.OUTPUT_DIR }}
+          retention-days: 1
+
+  preview:
+    needs: build
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    environment: preview
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            firebase.json
+            .firebaserc
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: ${{ env.APP_DIR }}/${{ env.OUTPUT_DIR }}
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ env.FIREBASE_PROJECT_ID }}
+          expires: 7d
+
+  production:
+    needs: build
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-live
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            firebase.json
+            .firebaserc
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: ${{ env.APP_DIR }}/${{ env.OUTPUT_DIR }}
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ env.FIREBASE_PROJECT_ID }}
+          channelId: live
