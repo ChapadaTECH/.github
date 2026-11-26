@@ -96,11 +96,7 @@ JSON
     || gh api -X POST "$R/environments/production/deployment-branch-policies" --silent -f name=main -f type=branch
 fi
 
-cat <<EOF
-
-✅ $ORG/$repo configurado.
-Pendências manuais:
-  $( $deploy && echo "- Adicione os secrets de deploy nos environments 'preview' e 'production' (Settings → Environments).")
-  - Confirme que o template trouxe .github/CODEOWNERS (* @$ORG/$REVIEWERS_TEAM).
-  - Os checks build/branch-name só aparecem na UI do ruleset depois do primeiro push — já estão configurados.
-EOF
+printf '\n✅ %s configurado.\nPendências manuais:\n' "$ORG/$repo"
+$deploy && echo "  - Adicione os secrets de deploy nos environments 'preview' e 'production' (Settings → Environments)."
+echo "  - Confirme que o template trouxe .github/CODEOWNERS (* @$ORG/$REVIEWERS_TEAM)."
+echo "  - Os checks build/branch-name só aparecem na UI do ruleset depois do primeiro push — já estão configurados."
