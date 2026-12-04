@@ -1,0 +1,7 @@
+{
+  "name": "ChapadaTECH — Firebase Hosting (preview)",
+  "description": "Preview de cada PR sem aprovação manual: publica o artefato do build, sempre com a versão da main. Use junto com o template de deploy.",
+  "iconName": "octicon eye",
+  "categories": ["Deployment", "JavaScript", "TypeScript", "Dart"],
+  "filePatterns": ["firebase.json$"]
+}

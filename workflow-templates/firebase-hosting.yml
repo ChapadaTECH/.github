@@ -1,14 +1,15 @@
 name: Deploy (Firebase Hosting)
 
-# Template ChapadaTECH — preview por PR + produção na main.
+# Template ChapadaTECH — build de todo PR + produção na main. Use junto com o template
+# "ChapadaTECH — Firebase Hosting (preview)", que publica o preview de cada PR.
 #
-# 1. Ajuste as variáveis em `env:` abaixo.
-# 2. Tenha um firebase.json na main com "hosting.public" apontando para OUTPUT_DIR.
-# 3. Rode scripts/setup-repo.sh <repo> --deploy (cria os environments) e adicione o secret
-#    FIREBASE_SERVICE_ACCOUNT nos environments "preview" e "production".
+# 1. Ajuste as variáveis em `env:` abaixo (as mesmas do workflow de preview).
+# 2. Tenha um firebase.json na main com "hosting.public" apontando para APP_DIR/OUTPUT_DIR.
+# 3. Rode scripts/setup-repo.sh <repo> --deploy (cria os environments, ambos restritos à main) e adicione
+#    o secret FIREBASE_SERVICE_ACCOUNT nos environments "preview" e "production" — nunca em Repository secrets.
 #
-# Segurança: o build roda o código da branch SEM secrets; os jobs de deploy só publicam o artefato,
-# usando firebase.json/.firebaserc da main (firebase.json aceita hooks de predeploy).
+# Segurança: o build roda o código da branch SEM secrets. Em PRs ele só gera o artefato; quem publica é o
+# workflow de preview (workflow_run, sempre da main). Na main, o job production publica com firebase.json da main.
 on:
   pull_request:
   push:
@@ -45,34 +46,6 @@ jobs:
           name: site
           path: ${{ env.APP_DIR }}/${{ env.OUTPUT_DIR }}
           retention-days: 1
-
-  preview:
-    needs: build
-    if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ubuntu-latest
-    environment: preview
-    permissions:
-      checks: write
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-          sparse-checkout: |
-            firebase.json
-            .firebaserc
-          sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: ${{ env.APP_DIR }}/${{ env.OUTPUT_DIR }}
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ${{ env.FIREBASE_PROJECT_ID }}
-          expires: 7d
 
   production:
     needs: build

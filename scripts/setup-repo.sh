@@ -6,15 +6,16 @@
 #
 #   <repo>            nome do repositório (sem a org), ex.: app-agenda-saude
 #   --turma <slug>    time da turma que recebe permissão Write (ex.: turma-2026-1)
-#   --deploy          cria os environments "preview" (aprovação do time professores) e "production" (só main)
+#   --deploy          cria os environments "preview" e "production", ambos restritos à main
 #
-# Requer: gh CLI autenticado com permissão de admin na org (gh auth login).
+# Requer: gh CLI autenticado como owner da org, com o escopo admin:org (gh auth refresh -s admin:org).
 # O que NÃO faz: secrets (adicione nos environments pela interface — nunca passe chaves por script/terminal).
 set -euo pipefail
 
 ORG="ChapadaTECH"
 REVIEWERS_TEAM="professores"
 GITHUB_ACTIONS_APP_ID=15368 # integração "GitHub Actions" — origem dos checks build/branch-name
+BOT_APP_SLUG="chapadatech-bot" # GitHub App que abre os PRs (auto-pr.yml) sem "Approve and run workflows"
 
 repo="${1:-}"; shift || true
 turma=""; deploy=false
@@ -44,6 +45,20 @@ gh api -X PUT "$R/actions/permissions/workflow" --silent \
 step "Times: $REVIEWERS_TEAM (maintain)${turma:+ e $turma (push/Write)}"
 gh api -X PUT "orgs/$ORG/teams/$REVIEWERS_TEAM/repos/$ORG/$repo" --silent -f permission=maintain
 [[ -n "$turma" ]] && gh api -X PUT "orgs/$ORG/teams/$turma/repos/$ORG/$repo" --silent -f permission=push
+
+step "GitHub App $BOT_APP_SLUG: instalação + variável CHAPADATECH_APP_ID e secret CHAPADATECH_APP_PRIVATE_KEY"
+repo_id=$(gh api "$R" --jq .id)
+gh api -X PUT "orgs/$ORG/actions/variables/CHAPADATECH_APP_ID/repositories/$repo_id" --silent \
+  || echo "  ⚠ variável CHAPADATECH_APP_ID não encontrada na org"
+gh api -X PUT "orgs/$ORG/actions/secrets/CHAPADATECH_APP_PRIVATE_KEY/repositories/$repo_id" --silent \
+  || echo "  ⚠ secret CHAPADATECH_APP_PRIVATE_KEY não encontrado na org"
+installation_id=$(gh api "orgs/$ORG/installations" --jq ".installations[] | select(.app_slug==\"$BOT_APP_SLUG\") | .id" || true)
+if [[ -n "$installation_id" ]] && gh api -X PUT "user/installations/$installation_id/repositories/$repo_id" --silent 2>/dev/null; then
+  echo "  App instalado no repositório"
+else
+  app_manual=true
+  echo "  ⚠ não foi possível instalar o App por aqui (veja as pendências no fim)"
+fi
 
 step "Ruleset 'main protegida' (PR + code owners + checks build e branch-name)"
 existing=$(gh api "$R/rulesets" --jq '.[] | select(.name=="main protegida") | .id' || true)
@@ -81,22 +96,21 @@ else
 fi
 
 if $deploy; then
-  team_id=$(gh api "orgs/$ORG/teams/$REVIEWERS_TEAM" --jq .id)
-
-  step "Environment 'preview' (aprovação do time $REVIEWERS_TEAM)"
-  gh api -X PUT "$R/environments/preview" --input - --silent <<JSON
-{ "reviewers": [ { "type": "Team", "id": $team_id } ], "deployment_branch_policy": null }
+  # Os dois environments só aceitam a main: o preview é publicado por um workflow_run (que roda na main),
+  # então um workflow editado numa branch nunca alcança o secret. Sem aprovação manual.
+  for env in preview production; do
+    step "Environment '$env' (somente a branch main)"
+    gh api -X PUT "$R/environments/$env" --input - --silent <<JSON
+{ "reviewers": [], "wait_timer": 0, "deployment_branch_policy": { "protected_branches": false, "custom_branch_policies": true } }
 JSON
-
-  step "Environment 'production' (somente a branch main)"
-  gh api -X PUT "$R/environments/production" --input - --silent <<JSON
-{ "deployment_branch_policy": { "protected_branches": false, "custom_branch_policies": true } }
-JSON
-  gh api "$R/environments/production/deployment-branch-policies" --jq '.branch_policies[].name' | grep -qx main \
-    || gh api -X POST "$R/environments/production/deployment-branch-policies" --silent -f name=main -f type=branch
+    gh api "$R/environments/$env/deployment-branch-policies" --jq '.branch_policies[].name' | grep -qx main \
+      || gh api -X POST "$R/environments/$env/deployment-branch-policies" --silent -f name=main -f type=branch
+  done
 fi
 
 printf '\n✅ %s configurado.\nPendências manuais:\n' "$ORG/$repo"
-$deploy && echo "  - Adicione os secrets de deploy nos environments 'preview' e 'production' (Settings → Environments)."
+$deploy && echo "  - Adicione o secret FIREBASE_SERVICE_ACCOUNT nos environments 'preview' e 'production' (Settings → Environments), nunca em Repository secrets."
+$deploy && echo "  - Adicione os workflows 'ChapadaTECH — Firebase Hosting' e '… (preview)' em Actions → New workflow."
+${app_manual:-false} && echo "  - Instale o App: github.com/organizations/$ORG/settings/installations → $BOT_APP_SLUG → Configure → adicione $repo."
 echo "  - Confirme que o template trouxe .github/CODEOWNERS (* @$ORG/$REVIEWERS_TEAM)."
 echo "  - Os checks build/branch-name só aparecem na UI do ruleset depois do primeiro push — já estão configurados."

@@ -1,6 +1,6 @@
 {
   "name": "ChapadaTECH — Firebase Hosting",
-  "description": "Preview por PR (com aprovação) e deploy em produção na main. Build sem secrets, deploy só do artefato.",
+  "description": "Build de todo PR (sem secrets) e deploy em produção na main. Use junto com o template de preview.",
   "iconName": "octicon rocket",
   "categories": ["Deployment", "JavaScript", "TypeScript", "Dart"],
   "filePatterns": ["firebase.json$"]
