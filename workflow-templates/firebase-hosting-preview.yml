@@ -1,0 +1,100 @@
+name: Preview (Firebase Hosting)
+
+# Template ChapadaTECH — publica o preview de cada PR, sem aprovação manual e sem rodar código da branch.
+# Requer o workflow "Deploy (Firebase Hosting)" (outro template), que gera o artefato "site" em cada PR.
+#
+# - workflow_run executa SEMPRE a versão deste arquivo que está na main: a branch não consegue alterá-lo.
+# - Só baixa o site estático gerado pelo build e publica com firebase.json/.firebaserc da main.
+# - O secret fica no environment "preview", restrito à main (scripts/setup-repo.sh --deploy).
+on:
+  workflow_run:
+    workflows: ["Deploy (Firebase Hosting)"]
+    types: [completed]
+
+env:
+  FIREBASE_PROJECT_ID: seu-projeto-firebase   # o mesmo do workflow de deploy
+  APP_DIR: .                                  # idem
+  OUTPUT_DIR: dist                            # idem
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-deploy-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: preview
+    permissions:
+      actions: read # baixar o artefato do run de build
+      contents: read
+      pull-requests: write # comentar a URL no PR
+      statuses: write # status "preview" no commit do PR
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Descobrir o PR
+        id: pr
+        env:
+          PRS: ${{ toJSON(github.event.workflow_run.pull_requests) }}
+        run: |
+          n=$(jq -r '.[0].number // empty' <<<"$PRS")
+          [ -z "$n" ] && n=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" --jq '.[0].number // empty')
+          [[ "$n" =~ ^[0-9]+$ ]] || { echo "::error::Nenhum PR aberto para o commit $SHA"; exit 1; }
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+
+      # Checkout da main (padrão no workflow_run): firebase.json/.firebaserc confiáveis
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            firebase.json
+            .firebaserc
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: ${{ env.APP_DIR }}/${{ env.OUTPUT_DIR }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - id: deploy
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ env.FIREBASE_PROJECT_ID }}
+          channelId: pr-${{ steps.pr.outputs.number }}
+          expires: 7d
+
+      - name: Comentar a URL no PR
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+          URL: ${{ steps.deploy.outputs.details_url }}
+          EXPIRA: ${{ steps.deploy.outputs.expire_time }}
+        run: |
+          marker="<!-- preview-url -->"
+          expira=$(TZ=America/Bahia date -d "$EXPIRA" '+%d/%m às %Hh%M' 2>/dev/null || echo "$EXPIRA")
+          body=$(printf '%s\n' "$marker" "🔎 **Preview:** $URL" "" "Commit \`${SHA:0:7}\` · expira em $expira")
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" --silent
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+            -f state=success -f context=preview -f description="Preview publicado" -f target_url="$URL"
+
+      - name: Marcar falha no commit
+        if: failure()
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+            -f state=failure -f context=preview -f description="Falha ao publicar o preview" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
