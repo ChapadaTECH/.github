@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Configura um repositório da organização JacobinaTech com o padrão da comunidade.
+# Configura um repositório da organização ChapadaTECH com o padrão da comunidade.
 # Rode UMA vez, logo após criar o repo a partir do template-projeto.
 #
 #   ./scripts/setup-repo.sh <repo> [--turma <slug-do-time>] [--deploy]
@@ -12,7 +12,7 @@
 # O que NÃO faz: secrets (adicione nos environments pela interface — nunca passe chaves por script/terminal).
 set -euo pipefail
 
-ORG="JacobinaTech"
+ORG="ChapadaTECH"
 REVIEWERS_TEAM="professores"
 GITHUB_ACTIONS_APP_ID=15368 # integração "GitHub Actions" — origem dos checks build/branch-name
 

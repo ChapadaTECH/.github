@@ -1,5 +1,5 @@
 {
-  "name": "Jacobina.Tech — Firebase Hosting",
+  "name": "ChapadaTECH — Firebase Hosting",
   "description": "Preview por PR (com aprovação) e deploy em produção na main. Build sem secrets, deploy só do artefato.",
   "iconName": "octicon rocket",
   "categories": ["Deployment", "JavaScript", "TypeScript", "Dart"],

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./banner.png" alt="jacobina.tech — A cena tech de Jacobina começa aqui." width="100%">
+  <img src="./banner.png" alt="ChapadaTECH — Tecnologia que transforma a nossa região." width="100%">
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ## O que é
 
-O **Jacobina.Tech** reúne o que os estudantes de ADS da **AGES Jacobina** constroem: projetos que nascem de problemas reais da cidade e do Piemonte da Diamantina, desenvolvidos com as mesmas práticas do mercado — Git, Pull Requests, code review, integração contínua e deploy automatizado.
+O **ChapadaTECH** reúne o que os estudantes de ADS da **AGES Jacobina** constroem: projetos que nascem de problemas reais da cidade e do Piemonte da Diamantina, desenvolvidos com as mesmas práticas do mercado — Git, Pull Requests, code review, integração contínua e deploy automatizado.
 
 Aqui você encontra:
 
@@ -30,14 +30,14 @@ Aqui você encontra:
 
 | Repositório | O que é |
 | --- | --- |
-| [**web-portal-jacobinatech**](https://github.com/JacobinaTech/web-portal-jacobinatech) | Site [jacobina.tech](https://jacobina.tech): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
+| [**web-portal-jacobinatech**](https://github.com/ChapadaTECH/web-portal-jacobinatech) | Site [jacobina.tech](https://jacobina.tech): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
 
 > Novos projetos dos estudantes entram aqui conforme forem publicados.
 
 ## Como participar
 
 **🎓 Estudante da AGES Jacobina**
-1. Leia o [guia de contribuição](https://github.com/JacobinaTech/web-portal-jacobinatech/blob/main/CONTRIBUTING.md).
+1. Leia o [guia de contribuição](https://github.com/ChapadaTECH/web-portal-jacobinatech/blob/main/CONTRIBUTING.md).
 2. Faça um fork, crie seu arquivo em `content/projetos/` a partir do modelo e abra um Pull Request.
 3. O CI valida, um professor revisa e seu projeto ganha uma página própria — pronta para o currículo e o LinkedIn.
 

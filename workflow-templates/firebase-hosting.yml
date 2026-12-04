@@ -1,6 +1,6 @@
 name: Deploy (Firebase Hosting)
 
-# Template Jacobina.Tech — preview por PR + produção na main.
+# Template ChapadaTECH — preview por PR + produção na main.
 #
 # 1. Ajuste as variáveis em `env:` abaixo.
 # 2. Tenha um firebase.json na main com "hosting.public" apontando para OUTPUT_DIR.
