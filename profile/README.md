@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Comunidade e portfólio dos estudantes de Análise e Desenvolvimento de Sistemas da AGES Jacobina–BA.</strong><br>
+  <strong>Comunidade e portfólio dos estudantes de Análise e Desenvolvimento de Sistemas da Faculdade AGES | Jacobina (BA).</strong><br>
   Projetos reais, código aberto e tecnologia que transforma.
 </p>
 
@@ -18,7 +18,7 @@
 
 ## O que é
 
-O **ChapadaTECH** reúne o que os estudantes de ADS da **AGES Jacobina** constroem: projetos que nascem de problemas reais da cidade e do Piemonte da Diamantina, desenvolvidos com as mesmas práticas do mercado — Git, Pull Requests, code review, integração contínua e deploy automatizado.
+O **ChapadaTECH** reúne o que os estudantes de ADS da **Faculdade AGES | Jacobina** constroem: projetos que nascem de problemas reais da cidade e do Piemonte da Diamantina, desenvolvidos com as mesmas práticas do mercado — Git, Pull Requests, code review, integração contínua e deploy automatizado.
 
 Aqui você encontra:
 
@@ -36,7 +36,7 @@ Aqui você encontra:
 
 ## Como participar
 
-**🎓 Estudante da AGES Jacobina**
+**🎓 Estudante da Faculdade AGES | Jacobina**
 1. Leia o [guia de contribuição](https://github.com/ChapadaTECH/web-portal-jacobinatech/blob/main/CONTRIBUTING.md).
 2. Faça um fork, crie seu arquivo em `content/projetos/` a partir do modelo e abra um Pull Request.
 3. O CI valida, um professor revisa e seu projeto ganha uma página própria — pronta para o currículo e o LinkedIn.
@@ -67,4 +67,4 @@ issue / ideia → branch ou fork → Pull Request → CI (lint + build + valida�
 
 ---
 
-<sub>Iniciativa acadêmica de estudantes e professores do curso de Análise e Desenvolvimento de Sistemas da AGES Jacobina. Informações oficiais sobre o curso, matrícula e calendário estão nos canais oficiais da instituição.</sub>
+<sub>Iniciativa acadêmica de estudantes e professores do curso de Análise e Desenvolvimento de Sistemas da Faculdade AGES | Jacobina. Informações oficiais sobre o curso, matrícula e calendário estão nos canais oficiais da instituição.</sub>
