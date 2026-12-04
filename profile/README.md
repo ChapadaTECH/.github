@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://jacobina.tech">🌐 jacobina.tech</a> ·
-  <a href="https://jacobina.tech/#projetos">Projetos</a> ·
-  <a href="https://jacobina.tech/#encontros">Encontros</a> ·
-  <a href="https://jacobina.tech/#participar">Como participar</a>
+  <a href="https://www.chapadatech.com">🌐 chapadatech.com</a> ·
+  <a href="https://www.chapadatech.com/#projetos">Projetos</a> ·
+  <a href="https://www.chapadatech.com/#agenda">Encontros</a> ·
+  <a href="https://www.chapadatech.com/#participar">Como participar</a>
 </p>
 
 ---
@@ -30,7 +30,7 @@ Aqui você encontra:
 
 | Repositório | O que é |
 | --- | --- |
-| [**web-portal-jacobinatech**](https://github.com/ChapadaTECH/web-portal-jacobinatech) | Site [jacobina.tech](https://jacobina.tech): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
+| [**web-portal-jacobinatech**](https://github.com/ChapadaTECH/web-portal-jacobinatech) | Site [chapadatech.com](https://www.chapadatech.com): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
 
 > Novos projetos dos estudantes entram aqui conforme forem publicados.
 
@@ -45,7 +45,7 @@ Aqui você encontra:
 Oriente projetos, revise Pull Requests e proponha desafios para as turmas.
 
 **🏢 Empresa ou profissional da região**
-Traga um problema real para virar projeto ou hackathon, ofereça estágios e palestre nos encontros. Fale com a gente pelo [site](https://jacobina.tech/#contato).
+Traga um problema real para virar projeto ou hackathon, ofereça estágios e palestre nos encontros. Fale com a gente pelo [site](https://www.chapadatech.com/#contato).
 
 ## Como trabalhamos
 
