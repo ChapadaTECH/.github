@@ -23,21 +23,21 @@ O **ChapadaTECH** reúne o que os estudantes de ADS da **Faculdade AGES | Jacobi
 Aqui você encontra:
 
 - **Vitrine de projetos** — soluções desenvolvidas em disciplinas, projetos integradores e hackathons, cada uma com o problema que resolve, a stack e quem construiu.
-- **Encontros** — palestras, workshops, hackathons, visitas técnicas e o **ADS Experience**.
+- **Encontros** — palestras, workshops, o **Hands On ADS**, visitas técnicas e o **ExploreADS**.
 - **Laboratório aberto** — o próprio site da comunidade é um projeto acadêmico permanente, mantido pelos estudantes com orientação dos professores.
 
 ## Repositórios em destaque
 
 | Repositório | O que é |
 | --- | --- |
-| [**web-portal-jacobinatech**](https://github.com/ChapadaTECH/web-portal-jacobinatech) | Site [chapadatech.com](https://www.chapadatech.com): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
+| [**web-portal-chapadatech**](https://github.com/ChapadaTECH/web-portal-chapadatech) | Site [chapadatech.com](https://www.chapadatech.com): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
 
 > Novos projetos dos estudantes entram aqui conforme forem publicados.
 
 ## Como participar
 
 **🎓 Estudante da Faculdade AGES | Jacobina**
-1. Leia o [guia de contribuição](https://github.com/ChapadaTECH/web-portal-jacobinatech/blob/main/CONTRIBUTING.md).
+1. Leia o [guia de contribuição](https://github.com/ChapadaTECH/web-portal-chapadatech/blob/main/CONTRIBUTING.md).
 2. Faça um fork, crie seu arquivo em `content/projetos/` a partir do modelo e abra um Pull Request.
 3. O CI valida, um professor revisa e seu projeto ganha uma página própria — pronta para o currículo e o LinkedIn.
 
@@ -59,11 +59,29 @@ issue / ideia → branch ou fork → Pull Request → CI (lint + build + valida�
 
 ## Stack
 
+Tecnologias usadas no portal e nos projetos dos estudantes:
+
+**Web e mobile**
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![Next.js](https://img.shields.io/badge/Next.js-000?logo=nextdotjs&logoColor=fff)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=fff)
+
+**Backend**
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=fff)
+![Express.js](https://img.shields.io/badge/Express.js-000?logo=express&logoColor=fff)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff)
+
+**Dados**
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=fff)
+
+**Infraestrutura e entrega**
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff)
 ![Firebase](https://img.shields.io/badge/Firebase_Hosting-DD2C00?logo=firebase&logoColor=fff)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=fff)
+
+**Hardware e IoT**
+![Arduino](https://img.shields.io/badge/Arduino-00878F?logo=arduino&logoColor=fff)
 
 ---
 
