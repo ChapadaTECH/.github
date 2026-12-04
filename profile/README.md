@@ -3,22 +3,22 @@
 </p>
 
 <p align="center">
-  <strong>Comunidade e portfólio dos estudantes de Análise e Desenvolvimento de Sistemas da AGES Jacobina–BA.</strong><br>
+  <strong>Comunidade e portfólio dos estudantes de Análise e Desenvolvimento de Sistemas da Faculdade AGES | Jacobina (BA).</strong><br>
   Projetos reais, código aberto e tecnologia que transforma.
 </p>
 
 <p align="center">
-  <a href="https://jacobina.tech">🌐 jacobina.tech</a> ·
-  <a href="https://jacobina.tech/#projetos">Projetos</a> ·
-  <a href="https://jacobina.tech/#encontros">Encontros</a> ·
-  <a href="https://jacobina.tech/#participar">Como participar</a>
+  <a href="https://www.chapadatech.com">🌐 chapadatech.com</a> ·
+  <a href="https://www.chapadatech.com/#projetos">Projetos</a> ·
+  <a href="https://www.chapadatech.com/#agenda">Encontros</a> ·
+  <a href="https://www.chapadatech.com/#participar">Como participar</a>
 </p>
 
 ---
 
 ## O que é
 
-O **ChapadaTECH** reúne o que os estudantes de ADS da **AGES Jacobina** constroem: projetos que nascem de problemas reais da cidade e do Piemonte da Diamantina, desenvolvidos com as mesmas práticas do mercado — Git, Pull Requests, code review, integração contínua e deploy automatizado.
+O **ChapadaTECH** reúne o que os estudantes de ADS da **Faculdade AGES | Jacobina** constroem: projetos que nascem de problemas reais da cidade e do Piemonte da Diamantina, desenvolvidos com as mesmas práticas do mercado — Git, Pull Requests, code review, integração contínua e deploy automatizado.
 
 Aqui você encontra:
 
@@ -30,13 +30,13 @@ Aqui você encontra:
 
 | Repositório | O que é |
 | --- | --- |
-| [**web-portal-jacobinatech**](https://github.com/ChapadaTECH/web-portal-jacobinatech) | Site [jacobina.tech](https://jacobina.tech): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
+| [**web-portal-jacobinatech**](https://github.com/ChapadaTECH/web-portal-jacobinatech) | Site [chapadatech.com](https://www.chapadatech.com): landing da comunidade e portfólio dos projetos. Next.js + TypeScript + Firebase Hosting. |
 
 > Novos projetos dos estudantes entram aqui conforme forem publicados.
 
 ## Como participar
 
-**🎓 Estudante da AGES Jacobina**
+**🎓 Estudante da Faculdade AGES | Jacobina**
 1. Leia o [guia de contribuição](https://github.com/ChapadaTECH/web-portal-jacobinatech/blob/main/CONTRIBUTING.md).
 2. Faça um fork, crie seu arquivo em `content/projetos/` a partir do modelo e abra um Pull Request.
 3. O CI valida, um professor revisa e seu projeto ganha uma página própria — pronta para o currículo e o LinkedIn.
@@ -45,7 +45,7 @@ Aqui você encontra:
 Oriente projetos, revise Pull Requests e proponha desafios para as turmas.
 
 **🏢 Empresa ou profissional da região**
-Traga um problema real para virar projeto ou hackathon, ofereça estágios e palestre nos encontros. Fale com a gente pelo [site](https://jacobina.tech/#contato).
+Traga um problema real para virar projeto ou hackathon, ofereça estágios e palestre nos encontros. Fale com a gente pelo [site](https://www.chapadatech.com/#contato).
 
 ## Como trabalhamos
 
@@ -67,4 +67,4 @@ issue / ideia → branch ou fork → Pull Request → CI (lint + build + valida�
 
 ---
 
-<sub>Iniciativa acadêmica de estudantes e professores do curso de Análise e Desenvolvimento de Sistemas da AGES Jacobina. Informações oficiais sobre o curso, matrícula e calendário estão nos canais oficiais da instituição.</sub>
+<sub>Iniciativa acadêmica de estudantes e professores do curso de Análise e Desenvolvimento de Sistemas da Faculdade AGES | Jacobina. Informações oficiais sobre o curso, matrícula e calendário estão nos canais oficiais da instituição.</sub>
